@@ -2,13 +2,14 @@
 
 > **Find the right startups. Connect with the right people.**
 
-Startup Connect is an original cold-emailing and founder-discovery web application built for early-career technology job seekers targeting Indian startups. It combines a verified 20-startup Indian dataset, publicly verified founder profiles, an explainable rule-based matching engine, a hallucination-free cold-email draft generator, and a `localStorage`-backed outreach tracker.
+Startup Connect is an original cold-emailing and founder-discovery web application built for early-career technology job seekers targeting Indian startups. It combines a public SaaS landing page (`/`), a clean workspace (`/dashboard`), a 20-startup Indian dataset, publicly sourced founder profiles, an explainable rule-based matching engine, a hallucination-free cold-email draft generator, and a `localStorage`-backed outreach tracker.
 
 ---
 
 ## Features
 
-- **Dashboard (`/`)**: Live overview of total verified startups, recommended matches, saved founder profiles, saved drafts, outreach status counts, and recent activity.
+- **Public SaaS Landing Page (`/`)**: Hero overview, live workspace preview powered by `startups.json`, 5-step workflow explanation, interactive feature tabs, and responsible outreach statement.
+- **Dashboard (`/dashboard`)**: Live overview of the 20 startups in the database, recommended matches, saved founder profiles, saved drafts, outreach status counts, and recent activity.
 - **My Profile & CV (`/profile`)**: Structured candidate form (education, graduation year, skills, work/internship experience, projects, interests, preferred roles/locations, intro) plus CV text extraction and **local client-side PDF resume parsing** via `pdfjs-dist`.
 - **Discover Startups (`/startups` & `/startups/:id`)**: Search, filter by industry and location, sort by match score/name/industry, and inspect official websites, careers portals, and source URLs.
 - **Founder Profiles (`/founders`)**: Publicly verified founder bios, roles, experience, bookmarking, and strict separation between verified public company/careers inboxes and unverified personal founder emails (`"Not publicly verified"`).
@@ -30,7 +31,7 @@ Startup Connect is an original cold-emailing and founder-discovery web applicati
 ## Screenshots
 
 Screenshots are not checked into the Git repository to keep the repository lightweight. After running `npm run dev` (or `npm run preview`), you can inspect or capture views of:
-- **Dashboard (`/`)**: KPI overview, top matches, outreach summary, and recent activity.
+- **Landing Page (`/`) & Dashboard (`/dashboard`)**: Hero interface preview, KPI overview, top matches, outreach summary, and recent activity.
 - **Matching & Ranking (`/matching`)**: 100-point transparent score breakdown and missing-skill gaps.
 - **Email Generator (`/emails`)**: Verified facts sidebar, editable draft composer, copy button, and self-only test preview.
 - **Outreach Tracker (`/tracker`)**: Status dropdowns, notes, dates, and filtering.

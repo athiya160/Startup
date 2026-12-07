@@ -41,16 +41,20 @@ export default function DashboardPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1>Welcome to Startup Connect</h1>
+          <h1>
+            {hasProfileContent && profile.fullName
+              ? `Welcome back, ${profile.fullName.split(' ')[0]}`
+              : 'Your Outreach Workspace'}
+          </h1>
           <p>
-            Explore 20 Indian startups in the database, inspect publicly sourced founder
-            backgrounds, rank matches transparently, and prepare grounded cold-email drafts.
+            Explore 20 Indian startups in the database, review founder backgrounds, inspect match
+            breakdowns, and prepare thoughtful drafts.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
           {!hasProfileContent && (
             <button type="button" className="btn btn-secondary" onClick={loadDemoProfile}>
-              <Sparkles size={16} />
+              <Sparkles size={15} />
               Load Sample Profile
             </button>
           )}
@@ -64,19 +68,21 @@ export default function DashboardPage() {
         <div className="banner banner-info">
           <FileText size={18} style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
-            <strong>Get started in 30 seconds:</strong> Enter your skills and CV in{' '}
-            <Link to="/profile">My Profile</Link> (or click <strong>Load Sample Profile</strong>)
-            to unlock personalized startup match scores and tailored cold-email drafts.
+            <strong>Complete your profile to unlock personalised rankings:</strong> Add your
+            skills or upload a PDF resume in <Link to="/profile">My Profile</Link> (or click{' '}
+            <strong>Load Sample Profile</strong>) to compute match scores across all 20 startups.
           </div>
         </div>
       )}
 
-      {/* KPI Summary Cards */}
+      {/* Four Compact SaaS KPI Cards */}
       <div className="grid-stats">
         <div className="stat-card">
           <div className="stat-label">
             <span>Startups in Database</span>
-            <Building2 size={16} color="#2563eb" />
+            <span className="stat-icon-pill">
+              <Building2 size={16} />
+            </span>
           </div>
           <div className="stat-value">{startups.length}</div>
           <div className="stat-hint">Across 8 Indian tech sectors</div>
@@ -85,7 +91,9 @@ export default function DashboardPage() {
         <div className="stat-card">
           <div className="stat-label">
             <span>Recommended Matches</span>
-            <Sparkles size={16} color="#2563eb" />
+            <span className="stat-icon-pill">
+              <Sparkles size={16} />
+            </span>
           </div>
           <div className="stat-value">
             {hasProfileContent
@@ -100,68 +108,72 @@ export default function DashboardPage() {
         <div className="stat-card">
           <div className="stat-label">
             <span>Saved Founder Profiles</span>
-            <Users size={16} color="#2563eb" />
+            <span className="stat-icon-pill">
+              <Users size={16} />
+            </span>
           </div>
           <div className="stat-value">{savedFounders.length}</div>
-          <div className="stat-hint">Bookmarked for outreach</div>
+          <div className="stat-hint">Bookmarked for research</div>
         </div>
 
         <div className="stat-card">
           <div className="stat-label">
             <span>Email Drafts</span>
-            <Mail size={16} color="#2563eb" />
+            <span className="stat-icon-pill">
+              <Mail size={16} />
+            </span>
           </div>
           <div className="stat-value">{drafts.length}</div>
-          <div className="stat-hint">Drafts saved locally for review</div>
+          <div className="stat-hint">Saved locally for review</div>
         </div>
       </div>
 
       {/* Main Content Grid */}
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
-        {/* Recommended Startups */}
         <section className="card">
           <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginBottom: '0.85rem',
+              marginBottom: '1rem',
             }}
           >
             <h3 className="card-title" style={{ margin: 0 }}>
-              {hasProfileContent ? 'Top Recommended Startups' : 'Featured Indian Startups'}
+              {hasProfileContent ? 'Top Recommended Startups' : 'Featured Startups'}
             </h3>
             <Link to="/matching" style={{ fontSize: '0.84rem', fontWeight: 500 }}>
               View full ranking →
             </Link>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
             {recommended.map(({ startup, match }) => (
               <div
                 key={startup.id}
                 style={{
-                  border: '1px solid var(--slate-200)',
+                  border: '1px solid var(--line-200)',
                   borderRadius: 'var(--radius-sm)',
-                  padding: '0.85rem',
+                  padding: '0.9rem 1rem',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'flex-start',
-                  gap: '0.75rem',
+                  gap: '0.85rem',
+                  background: 'var(--surface-50)',
                 }}
               >
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <Link
                       to={`/startups/${startup.id}`}
-                      style={{ fontWeight: 600, color: 'var(--navy-900)' }}
+                      style={{ fontWeight: 600, color: 'var(--ink-900)' }}
                     >
                       {startup.name}
                     </Link>
                     <span className="badge badge-slate">{startup.industry}</span>
                     <span className="badge badge-blue">{startup.location}</span>
                   </div>
-                  <p style={{ margin: '0.35rem 0 0', fontSize: '0.82rem', color: 'var(--slate-600)' }}>
+                  <p style={{ margin: '0.35rem 0 0', fontSize: '0.83rem', color: 'var(--ink-600)' }}>
                     {hasProfileContent ? match.summaryReason : startup.description}
                   </p>
                 </div>
@@ -190,15 +202,14 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Outreach Status Summary & Saved Founders */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <section className="card">
             <div
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                marginBottom: '0.85rem',
+                marginBottom: '1rem',
               }}
             >
               <h3 className="card-title" style={{ margin: 0 }}>
@@ -209,19 +220,19 @@ export default function DashboardPage() {
               </Link>
             </div>
 
-            <div className="grid-3" style={{ gap: '0.6rem' }}>
+            <div className="grid-3" style={{ gap: '0.65rem' }}>
               {OUTREACH_STATUSES.map((status) => (
                 <div
                   key={status}
                   style={{
-                    background: 'var(--slate-50)',
-                    border: '1px solid var(--slate-200)',
+                    background: 'var(--surface-50)',
+                    border: '1px solid var(--line-200)',
                     borderRadius: 'var(--radius-sm)',
-                    padding: '0.65rem 0.75rem',
+                    padding: '0.7rem 0.8rem',
                   }}
                 >
-                  <div style={{ fontSize: '0.75rem', color: 'var(--slate-600)' }}>{status}</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy-900)' }}>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--ink-600)' }}>{status}</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--ink-900)' }}>
                     {statusCounts[status]}
                   </div>
                 </div>
@@ -235,7 +246,7 @@ export default function DashboardPage() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                marginBottom: '0.75rem',
+                marginBottom: '0.85rem',
               }}
             >
               <h3 className="card-title" style={{ margin: 0 }}>
@@ -247,13 +258,12 @@ export default function DashboardPage() {
             </div>
 
             {savedFounderRecords.length === 0 ? (
-              <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--slate-500)' }}>
-                No founders bookmarked yet. Save founders from the{' '}
-                <Link to="/founders">Founder Profiles</Link> directory to track who you want to
-                research next.
+              <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-500)' }}>
+                No founders bookmarked yet. Save founders in{' '}
+                <Link to="/founders">Founder Profiles</Link> to organize who you want to contact.
               </p>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 {savedFounderRecords.slice(0, 4).map((s) => (
                   <div
                     key={s.id}
@@ -261,15 +271,16 @@ export default function DashboardPage() {
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      padding: '0.55rem 0.7rem',
-                      background: 'var(--slate-50)',
+                      padding: '0.6rem 0.78rem',
+                      background: 'var(--surface-50)',
+                      border: '1px solid var(--line-100)',
                       borderRadius: 'var(--radius-sm)',
                     }}
                   >
                     <div>
                       <strong style={{ fontSize: '0.88rem' }}>{s.founderName}</strong>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--slate-600)' }}>
-                        {s.founderRole} at {s.name}
+                      <div style={{ fontSize: '0.78rem', color: 'var(--ink-600)' }}>
+                        {s.founderRole} · {s.name}
                       </div>
                     </div>
                     <Link to={`/emails?startup=${s.id}`} className="btn btn-secondary btn-sm">
@@ -291,21 +302,21 @@ export default function DashboardPage() {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginBottom: '0.75rem',
+              marginBottom: '0.85rem',
             }}
           >
             <h3 className="card-title" style={{ margin: 0 }}>
               Saved Email Drafts
             </h3>
             <Link to="/emails" style={{ fontSize: '0.84rem', fontWeight: 500 }}>
-              New draft →
+              Open studio →
             </Link>
           </div>
 
           {drafts.length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--slate-500)' }}>
-              No drafts saved yet. Open the <Link to="/emails">Email Generator</Link> to compose a
-              fact-checked draft for any startup.
+            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-500)' }}>
+              No drafts saved yet. Open the <Link to="/emails">Email Generator</Link> to prepare a
+              draft grounded in your profile.
             </p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
@@ -313,9 +324,9 @@ export default function DashboardPage() {
                 <div
                   key={draft.id}
                   style={{
-                    border: '1px solid var(--slate-200)',
+                    border: '1px solid var(--line-200)',
                     borderRadius: 'var(--radius-sm)',
-                    padding: '0.7rem 0.85rem',
+                    padding: '0.75rem 0.9rem',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
@@ -329,7 +340,7 @@ export default function DashboardPage() {
                     <div
                       style={{
                         fontSize: '0.8rem',
-                        color: 'var(--slate-600)',
+                        color: 'var(--ink-600)',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -348,14 +359,27 @@ export default function DashboardPage() {
         </section>
 
         <section className="card">
-          <h3 className="card-title">Recent Activity</h3>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: '0.85rem',
+            }}
+          >
+            <h3 className="card-title" style={{ margin: 0 }}>
+              Recent Activity
+            </h3>
+            <Link to="/startups" style={{ fontSize: '0.84rem', fontWeight: 500 }}>
+              Explore {startups.length} startups <ArrowRight size={13} style={{ verticalAlign: 'middle' }} />
+            </Link>
+          </div>
           {activity.length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--slate-500)' }}>
-              Actions such as saving your profile, bookmarking founders, generating drafts, or
-              updating outreach status will appear here.
+            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-500)' }}>
+              Profile saves, founder bookmarks, drafts, and outreach updates will appear here.
             </p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {activity.slice(0, 6).map((item) => (
                 <div
                   key={item.id}
@@ -365,8 +389,8 @@ export default function DashboardPage() {
                     justifyContent: 'space-between',
                     gap: '0.75rem',
                     fontSize: '0.84rem',
-                    paddingBottom: '0.45rem',
-                    borderBottom: '1px solid var(--slate-100)',
+                    paddingBottom: '0.5rem',
+                    borderBottom: '1px solid var(--line-100)',
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
@@ -376,7 +400,7 @@ export default function DashboardPage() {
                   <span
                     style={{
                       fontSize: '0.75rem',
-                      color: 'var(--slate-400)',
+                      color: 'var(--ink-500)',
                       whiteSpace: 'nowrap',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -394,32 +418,6 @@ export default function DashboardPage() {
             </div>
           )}
         </section>
-      </div>
-
-      {/* Workflow Footer Strip */}
-      <div
-        className="card"
-        style={{
-          marginTop: '1.25rem',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.75rem',
-          background: 'var(--navy-900)',
-          color: 'var(--white)',
-        }}
-      >
-        <div style={{ fontSize: '0.88rem' }}>
-          <strong>Recommended Workflow:</strong>{' '}
-          <span style={{ color: 'var(--slate-300)' }}>
-            1. My Profile → 2. Matching & Ranking → 3. Founder Profiles → 4. Email Generator → 5.
-            Outreach Tracker
-          </span>
-        </div>
-        <Link to="/startups" className="btn btn-primary btn-sm">
-          Explore {startups.length} Startups <ArrowRight size={14} />
-        </Link>
       </div>
     </div>
   );

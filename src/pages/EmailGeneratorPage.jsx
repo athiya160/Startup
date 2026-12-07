@@ -226,7 +226,7 @@ export default function EmailGeneratorPage() {
         </div>
       )}
 
-      <div className="grid-2" style={{ alignItems: 'start', marginBottom: '1.25rem' }}>
+      <div className="email-studio-grid">
         {/* Left: Target & Verification Panel */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <section className="card">

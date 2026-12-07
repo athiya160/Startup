@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   UserCheck,
@@ -11,11 +11,14 @@ import {
   ShieldCheck,
   Menu,
   X,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Home,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/profile', label: 'My Profile', icon: UserCheck },
   { to: '/startups', label: 'Discover Startups', icon: Building2 },
   { to: '/founders', label: 'Founder Profiles', icon: Users },
@@ -25,13 +28,13 @@ const NAV_ITEMS = [
 ];
 
 const PAGE_META = {
-  '/': {
+  '/dashboard': {
     title: 'Dashboard',
-    subtitle: 'Overview of verified startups, matches, drafts, and outreach progress',
+    subtitle: 'Overview of your profile, startup matches, drafts, and outreach',
   },
   '/profile': {
     title: 'My Profile & CV',
-    subtitle: 'Configure your skills, experience, projects, and preferred startup roles',
+    subtitle: 'Configure your skills, projects, and preferred roles locally',
   },
   '/startups': {
     title: 'Discover Indian Startups',
@@ -39,7 +42,7 @@ const PAGE_META = {
   },
   '/founders': {
     title: 'Founder Profiles',
-    subtitle: 'Publicly verified founder backgrounds and transparent contact details',
+    subtitle: 'Publicly sourced founder backgrounds and transparent contact details',
   },
   '/matching': {
     title: 'Matching & Ranking',
@@ -51,19 +54,20 @@ const PAGE_META = {
   },
   '/tracker': {
     title: 'Outreach Tracker',
-    subtitle: 'Track drafts, follow-ups, and responses locally in your browser',
+    subtitle: 'Track draft readiness, notes, and follow-ups locally in your browser',
   },
 };
 
 export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
   const { profile, hasProfileContent } = useApp();
 
   const baseRoute = location.pathname.startsWith('/startups/')
     ? '/startups'
     : location.pathname;
-  const meta = PAGE_META[baseRoute] || PAGE_META['/'];
+  const meta = PAGE_META[baseRoute] || PAGE_META['/dashboard'];
 
   return (
     <div className="app-shell">
@@ -72,18 +76,19 @@ export default function Layout({ children }) {
         onClick={() => setMobileOpen(false)}
       />
 
-      <aside className={`sidebar ${mobileOpen ? 'open' : ''}`} aria-label="Main navigation">
+      <aside
+        className={`sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'open' : ''}`}
+        aria-label="Workspace navigation"
+      >
         <div className="sidebar-brand">
-          <div className="brand-mark" style={{ justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <div className="brand-mark">
+            <Link to="/" className="brand-link" title="Back to Startup Connect landing page">
               <span className="brand-icon" aria-hidden="true">SC</span>
-              <div>
-                <p className="brand-title">STARTUP CONNECT</p>
-                <p className="brand-tagline">
-                  Find the right startups. Connect with the right people.
-                </p>
+              <div className="brand-text">
+                <p className="brand-title">Startup Connect</p>
+                <p className="brand-tagline">Outreach Workspace</p>
               </div>
-            </div>
+            </Link>
             <button
               type="button"
               className="sidebar-close-btn"
@@ -100,20 +105,20 @@ export default function Layout({ children }) {
             <NavLink
               key={to}
               to={to}
-              end={to === '/'}
               className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              title={collapsed ? label : undefined}
               onClick={() => setMobileOpen(false)}
             >
               <Icon size={18} />
-              <span>{label}</span>
+              <span className="nav-label">{label}</span>
             </NavLink>
           ))}
         </nav>
 
         <div className="sidebar-footer">
-          <div className="safety-pill">
-            <ShieldCheck size={16} />
-            <span>Draft-only mode: no real emails sent</span>
+          <div className="safety-pill" title="Draft-only mode: no real emails sent">
+            <ShieldCheck size={16} color="#2563eb" style={{ flexShrink: 0 }} />
+            <span className="sidebar-footer-text">Draft-only · No real emails sent</span>
           </div>
         </div>
       </aside>
@@ -123,22 +128,34 @@ export default function Layout({ children }) {
           <div className="topbar-left">
             <button
               type="button"
+              className="collapse-btn"
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setCollapsed((prev) => !prev)}
+            >
+              {collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+            </button>
+            <button
+              type="button"
               className="menu-toggle"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMobileOpen((prev) => !prev)}
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
-            <div>
+            <div style={{ minWidth: 0 }}>
               <h2 className="topbar-page-title">{meta.title}</h2>
               <p className="topbar-subtitle">{meta.subtitle}</p>
             </div>
           </div>
 
           <div className="topbar-right">
+            <Link to="/" className="btn btn-ghost btn-sm topbar-home-link" title="Return to Landing Page">
+              <Home size={15} />
+              <span className="topbar-home-text">Home</span>
+            </Link>
             <NavLink to="/profile" className="profile-chip" title="Edit candidate profile">
-              <UserCheck size={15} />
-              <span>
+              <UserCheck size={15} color="#2563eb" />
+              <span className="profile-chip-label">
                 {hasProfileContent
                   ? profile.fullName || 'Profile Active'
                   : 'Profile Incomplete'}

@@ -94,21 +94,53 @@ export default function MatchingPage() {
               <div className="progress-fill" style={{ width: `${match.score}%` }} />
             </div>
 
-            {/* Score Dimension Chips */}
+            {/* Score Dimension Bars */}
             <div
               style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '0.5rem',
-                marginBottom: '0.85rem',
-                fontSize: '0.78rem',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                gap: '0.65rem',
+                marginBottom: '1rem',
               }}
             >
-              <span className="tag">Skills: {match.breakdown.skills}/45</span>
-              <span className="tag">Roles: {match.breakdown.roles}/20</span>
-              <span className="tag">Interests: {match.breakdown.interests}/15</span>
-              <span className="tag">Experience: {match.breakdown.experience}/15</span>
-              <span className="tag">Location: {match.breakdown.location}/5</span>
+              {[
+                { label: 'Skills', val: match.breakdown.skills, max: 45 },
+                { label: 'Roles', val: match.breakdown.roles, max: 20 },
+                { label: 'Interests', val: match.breakdown.interests, max: 15 },
+                { label: 'Experience', val: match.breakdown.experience, max: 15 },
+                { label: 'Location', val: match.breakdown.location, max: 5 },
+              ].map((dim) => (
+                <div
+                  key={dim.label}
+                  style={{
+                    background: 'var(--surface-50)',
+                    border: '1px solid var(--line-200)',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '0.5rem 0.65rem',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      fontSize: '0.76rem',
+                      color: 'var(--ink-700)',
+                      marginBottom: '0.3rem',
+                    }}
+                  >
+                    <span>{dim.label}</span>
+                    <strong>
+                      {dim.val}/{dim.max}
+                    </strong>
+                  </div>
+                  <div className="progress-track" style={{ height: 5 }}>
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${Math.round((dim.val / dim.max) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="grid-2">

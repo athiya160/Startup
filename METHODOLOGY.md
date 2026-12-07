@@ -20,10 +20,10 @@ Early-career engineering candidates in India frequently rely on generic job boar
 Final-year engineering students, recent graduates, and early-career technologists (0–2 years of experience) targeting software, AI, product, and full-stack roles across Indian startups.
 
 ### Product Workflow
-Inspired by structured cold-outreach workflows (without copying external branding or code), Startup Connect implements an end-to-end 5-stage client-side loop:
+Inspired by structured cold-outreach workflows (without copying external branding or code), Startup Connect pairs a public SaaS landing page (`/`) with an end-to-end client-side workspace (`/dashboard`):
 1. **My Profile & CV** (`/profile`): Candidate enters structured profile data, pastes CV text, or uploads a local PDF resume (extracted client-side).
-2. **Discover Startups** (`/startups`, `/startups/:id`): Candidate browses, searches, and filters 20 verified Indian startups with official websites, careers portals, and source URLs.
-3. **Founder Profiles** (`/founders`): Candidate inspects publicly verified founder backgrounds, experience, and official contact policies, and bookmarks target founders.
+2. **Discover Startups** (`/startups`, `/startups/:id`): Candidate browses, searches, and filters 20 startups in the database with official websites, careers portals, and source URLs.
+3. **Founder Profiles** (`/founders`): Candidate inspects publicly sourced founder backgrounds, experience, and official contact policies, and bookmarks target founders.
 4. **Matching & Ranking** (`/matching`): Candidate inspects transparent 0–100 scores showing why each startup matches and which skills are missing.
 5. **Email Generator & Outreach Tracker** (`/emails`, `/tracker`): Candidate generates a fact-grounded draft (explicitly flagged for human review), copies or self-tests it, and tracks status across six lifecycle states.
 
@@ -38,8 +38,8 @@ The brief prioritized reliability, explainability, zero paid APIs, and strict an
 - **Primary sources:** Official company homepages, About pages, and official Careers portals (e.g., `sarvam.ai/careers`, `razorpay.com/jobs/`, `careers.zerodha.com`, `groww.in/careers`, `juspay.io/careers`, `hasura.io/careers`, `signoz.io/careers`, `supertokens.com/careers`, `sprinto.com/careers`, `careers.zohocorp.com`, `darwinbox.com/careers`, `keka.com/careers`, `scaler.com/careers/`, `careers.practo.com`, `meesho.io/jobs`).
 - **Supplementary public sources:** Official ATS boards (Lever) and established public reference pages (Wikipedia company profiles and Y Combinator company directories).
 
-### Number of Verified Startups
-The dataset (`src/data/startups.json`) contains **20 verified Indian startups** (or India-originated technology startups with major Indian engineering hubs) checked on **2026-12-06**, spanning **8 industries**:
+### Number of Startups in the Database
+The dataset (`src/data/startups.json`) contains **20 Indian startups in the database** (or India-originated technology startups with major Indian engineering hubs) checked on **2026-12-06** (and URL-checked on **2026-12-07**), spanning **8 industries**:
 - **Developer Tools (6):** Postman, BrowserStack, Hasura, Appsmith, SigNoz, SuperTokens
 - **Fintech (5):** Razorpay, Zerodha, Groww, Juspay, Smallcase
 - **AI (2):** Sarvam AI, Krutrim

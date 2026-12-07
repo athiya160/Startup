@@ -24,10 +24,10 @@ export default function FoundersPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1>Verified Founder Profiles</h1>
+          <h1>Founder Profiles</h1>
           <p>
-            Publicly verified founder identities, roles, backgrounds, and official source links.
-            Direct personal founder emails are never guessed or fabricated.
+            Publicly sourced founder identities, roles, backgrounds, and official source links.
+            Personal founder emails are never guessed or fabricated.
           </p>
         </div>
         <button

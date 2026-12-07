@@ -175,8 +175,8 @@ export default function ProfilePage() {
         <div>
           <h1>My Profile & CV</h1>
           <p>
-            All data stays locally in your browser (`localStorage`). Your profile drives startup
-            matching scores and grounded email drafts.
+            All data stays locally in your browser (<code>localStorage</code>). Your profile drives
+            startup matching scores and grounded email drafts.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
@@ -216,9 +216,10 @@ export default function ProfilePage() {
             <h3 className="card-title" style={{ margin: 0 }}>
               CV Text & Local PDF Extraction
             </h3>
-            <p style={{ margin: '0.2rem 0 0', fontSize: '0.82rem', color: 'var(--slate-500)' }}>
-              Upload a text-based PDF (parsed client-side with pdf.js) or paste your resume text,
-              then extract skills and details for review.
+            <p style={{ margin: '0.2rem 0 0', fontSize: '0.83rem', color: 'var(--ink-600)' }}>
+              Upload a selectable-text PDF (parsed locally via <code>pdf.js</code>) or paste your
+              resume text. Local extraction identifies: <strong>skills, graduation year, education,
+              target roles, interests, internships, and projects</strong> for your review.
             </p>
           </div>
 

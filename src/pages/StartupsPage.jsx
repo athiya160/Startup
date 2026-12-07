@@ -67,7 +67,7 @@ export default function StartupsPage() {
         </Link>
       </div>
 
-      <div className="card" style={{ marginBottom: '1rem' }}>
+      <div className="card" style={{ marginBottom: '1.25rem' }}>
         <div className="toolbar" style={{ marginBottom: 0 }}>
           <div className="search-box">
             <Search size={16} />
@@ -145,7 +145,7 @@ export default function StartupsPage() {
             <article
               key={startup.id}
               className="card"
-              style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+              style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
             >
               <div
                 style={{
@@ -157,7 +157,7 @@ export default function StartupsPage() {
               >
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.1rem' }}>
-                    <Link to={`/startups/${startup.id}`} style={{ color: 'var(--navy-900)' }}>
+                    <Link to={`/startups/${startup.id}`} style={{ color: 'var(--ink-900)' }}>
                       {startup.name}
                     </Link>
                   </h3>
@@ -166,7 +166,7 @@ export default function StartupsPage() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.45rem',
-                      marginTop: '0.3rem',
+                      marginTop: '0.35rem',
                       flexWrap: 'wrap',
                     }}
                   >
@@ -193,11 +193,11 @@ export default function StartupsPage() {
                 )}
               </div>
 
-              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--slate-600)' }}>
+              <p style={{ margin: 0, fontSize: '0.89rem', color: 'var(--ink-600)' }}>
                 {startup.description}
               </p>
 
-              <div style={{ fontSize: '0.83rem', color: 'var(--navy-800)' }}>
+              <div style={{ fontSize: '0.84rem', color: 'var(--ink-800)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <User size={14} color="#64748b" />
                   <span>
@@ -217,16 +217,16 @@ export default function StartupsPage() {
               <div
                 style={{
                   marginTop: 'auto',
-                  paddingTop: '0.65rem',
-                  borderTop: '1px solid var(--slate-100)',
+                  paddingTop: '0.75rem',
+                  borderTop: '1px solid var(--line-100)',
                   display: 'flex',
                   flexWrap: 'wrap',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  gap: '0.5rem',
+                  gap: '0.6rem',
                 }}
               >
-                <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.8rem' }}>
+                <div style={{ display: 'flex', gap: '0.85rem', fontSize: '0.81rem' }}>
                   <a href={startup.website} target="_blank" rel="noreferrer">
                     Website <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
                   </a>
@@ -239,7 +239,7 @@ export default function StartupsPage() {
 
                 <div style={{ display: 'flex', gap: '0.45rem' }}>
                   <Link to={`/startups/${startup.id}`} className="btn btn-secondary btn-sm">
-                    Details
+                    Inspect Details
                   </Link>
                   <Link to={`/emails?startup=${startup.id}`} className="btn btn-primary btn-sm">
                     <Mail size={13} /> Draft Email
