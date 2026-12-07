@@ -49,7 +49,7 @@ const PAGE_META = {
     subtitle: 'Explainable rule-based scoring across skills, roles, interests, and location',
   },
   '/emails': {
-    title: 'Personalized Email Generator',
+    title: 'Email Generator',
     subtitle: 'Fact-grounded cold email drafts requiring human review before sending',
   },
   '/tracker': {

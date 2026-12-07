@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ExternalLink, MapPin, Briefcase, User, Mail } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
+import ScoreRing from '../components/ScoreRing.jsx';
 
 export default function StartupsPage() {
   const { rankedStartups, hasProfileContent } = useApp();
@@ -178,18 +179,7 @@ export default function StartupsPage() {
                 </div>
 
                 {hasProfileContent && (
-                  <span
-                    className={`score-pill ${
-                      match.score >= 65
-                        ? 'score-high'
-                        : match.score >= 40
-                          ? 'score-mid'
-                          : 'score-low'
-                    }`}
-                    title="Explainable match score"
-                  >
-                    {match.score}% match
-                  </span>
+                  <ScoreRing score={match.score} size={46} label={`${match.score}% match`} />
                 )}
               </div>
 

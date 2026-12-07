@@ -7,10 +7,12 @@ import {
   CheckCircle2,
   ClipboardCheck,
   FileText,
+  LayoutDashboard,
   Mail,
   Menu,
   ShieldCheck,
   Sparkles,
+  UserCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -18,30 +20,37 @@ import { useApp } from '../context/AppContext.jsx';
 import { rankStartupsForProfile } from '../utils/matching.js';
 import { generateColdEmailDraft } from '../utils/emailGenerator.js';
 import { SAMPLE_PROFILE } from '../utils/storage.js';
+import ScoreRing from '../components/ScoreRing.jsx';
+import { SectorDistributionChart, TopMatchesBarChart } from '../components/DashboardCharts.jsx';
 
 const STEPS = [
   {
     num: '01',
+    icon: FileText,
     title: 'Build your professional profile',
-    desc: 'Upload a local PDF resume or enter your skills, projects, internships, and preferred roles.',
+    desc: 'Upload a local PDF resume or paste CV text; review skills, projects, and target roles.',
   },
   {
     num: '02',
+    icon: Building2,
     title: 'Discover relevant startups and people',
-    desc: 'Explore 20 Indian startups across 8 sectors alongside publicly sourced founder backgrounds.',
+    desc: 'Explore 20 Indian startups across 8 sectors alongside publicly sourced founder profiles.',
   },
   {
     num: '03',
+    icon: BarChart3,
     title: 'Understand your matching score',
-    desc: 'Inspect transparent 0–100 scores broken down across skills, roles, interests, experience, and city.',
+    desc: 'Inspect transparent 0–100 scores across skills, roles, interests, experience, and city.',
   },
   {
     num: '04',
+    icon: Mail,
     title: 'Prepare personalised emails',
-    desc: 'Draft short, honest outreach grounded only in verifiable facts and flagged for human review.',
+    desc: 'Draft short, honest outreach grounded only in verifiable facts and flagged for review.',
   },
   {
     num: '05',
+    icon: ClipboardCheck,
     title: 'Track your outreach',
     desc: 'Manage draft readiness, notes, follow-up dates, and replies locally in your browser.',
   },
@@ -97,10 +106,11 @@ export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState('matching');
 
-  const previewRanked = useMemo(
-    () => rankStartupsForProfile(SAMPLE_PROFILE, startups).slice(0, 3),
+  const previewRankedAll = useMemo(
+    () => rankStartupsForProfile(SAMPLE_PROFILE, startups),
     [startups]
   );
+  const previewRanked = previewRankedAll.slice(0, 3);
 
   const previewDraft = useMemo(() => {
     const topStartup = previewRanked[0]?.startup || startups[0];
@@ -166,7 +176,10 @@ export default function LandingPage() {
               <Sparkles size={14} />
               <span>Find the right startups. Connect with the right people.</span>
             </div>
-            <h1>Your next opportunity starts with the right connection.</h1>
+            <h1>
+              Your next opportunity starts with the{' '}
+              <span className="lp-hero-gradient-text">right connection.</span>
+            </h1>
             <p className="lp-hero-sub">
               Discover Indian startups, find relevant founders, understand your fit, and prepare
               thoughtful personalised outreach.
@@ -184,7 +197,7 @@ export default function LandingPage() {
                 <CheckCircle2 size={15} color="#2563eb" /> 20 startups in the database
               </span>
               <span>
-                <CheckCircle2 size={15} color="#2563eb" /> Explainable 100-pt matching
+                <CheckCircle2 size={15} color="#4f46e5" /> Explainable 100-pt matching
               </span>
               <span>
                 <ShieldCheck size={15} color="#2563eb" /> Drafts require human review
@@ -192,7 +205,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Live App UI Preview Card */}
+          {/* Layered Live Workspace Mockup */}
           <div className="lp-preview-frame" aria-label="Startup Connect product preview">
             <div className="lp-preview-chrome">
               <div className="lp-dots" aria-hidden="true">
@@ -200,52 +213,77 @@ export default function LandingPage() {
                 <span />
                 <span />
               </div>
-              <span>Startup Connect · Live Match Preview</span>
+              <span>Startup Connect · Workspace Preview</span>
               <span className="badge badge-blue">Sample Profile</span>
             </div>
-            <div className="lp-preview-body">
-              {previewRanked.map(({ startup, match }, index) => (
-                <div key={startup.id} className="lp-preview-row">
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-                      <strong style={{ fontSize: '0.92rem' }}>
-                        #{index + 1} {startup.name}
-                      </strong>
-                      <span className="badge badge-slate">{startup.industry}</span>
-                      <span className="badge badge-slate">{startup.location}</span>
-                    </div>
-                    <div style={{ fontSize: '0.79rem', color: 'var(--ink-600)', marginTop: '0.2rem' }}>
-                      {startup.founderName} · {match.matchingSkills.slice(0, 3).join(', ')}
-                    </div>
-                  </div>
-                  <span className="score-pill score-high">{match.score}%</span>
-                </div>
-              ))}
 
-              <div
-                style={{
-                  background: 'var(--surface-50)',
-                  border: '1px solid var(--line-200)',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '0.75rem 0.9rem',
-                  fontSize: '0.8rem',
-                  color: 'var(--ink-700)',
-                }}
-              >
+            <div className="lp-mockup-shell">
+              <div className="lp-mockup-rail" aria-hidden="true">
+                <div className="lp-mockup-rail-item">
+                  <LayoutDashboard size={13} /> Dashboard
+                </div>
+                <div className="lp-mockup-rail-item">
+                  <UserCheck size={13} /> Profile
+                </div>
+                <div className="lp-mockup-rail-item">
+                  <Building2 size={13} /> Startups
+                </div>
+                <div className="lp-mockup-rail-item active">
+                  <BarChart3 size={13} /> Matching
+                </div>
+                <div className="lp-mockup-rail-item">
+                  <Mail size={13} /> Emails
+                </div>
+                <div className="lp-mockup-rail-item">
+                  <ClipboardCheck size={13} /> Tracker
+                </div>
+              </div>
+
+              <div className="lp-preview-body">
+                {previewRanked.map(({ startup, match }, index) => (
+                  <div key={startup.id} className="lp-preview-row">
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                        <strong style={{ fontSize: '0.88rem' }}>
+                          #{index + 1} {startup.name}
+                        </strong>
+                        <span className="badge badge-slate">{startup.industry}</span>
+                        <span className="badge badge-slate">{startup.location}</span>
+                      </div>
+                      <div style={{ fontSize: '0.77rem', color: 'var(--ink-600)', marginTop: '0.2rem' }}>
+                        {startup.founderName} · {match.matchingSkills.slice(0, 3).join(', ')}
+                      </div>
+                    </div>
+                    <ScoreRing score={match.score} size={42} strokeWidth={4} />
+                  </div>
+                ))}
+
                 <div
                   style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    marginBottom: '0.35rem',
-                    gap: '0.5rem',
+                    background: 'var(--surface-50)',
+                    border: '1px solid var(--line-200)',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '0.7rem 0.85rem',
+                    fontSize: '0.78rem',
+                    color: 'var(--ink-700)',
                   }}
                 >
-                  <strong>Grounded Draft Preview</strong>
-                  <span className="badge badge-amber">Draft · Human Review Required</span>
-                </div>
-                <div style={{ color: 'var(--ink-600)' }}>
-                  Subject: <em>{previewDraft.subject}</em>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      marginBottom: '0.3rem',
+                      gap: '0.4rem',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <strong>Grounded Draft Preview</strong>
+                    <span className="badge badge-amber">Draft · Human Review Required</span>
+                  </div>
+                  <div style={{ color: 'var(--ink-600)' }}>
+                    Subject: <em>{previewDraft.subject}</em>
+                  </div>
                 </div>
               </div>
             </div>
@@ -266,11 +304,16 @@ export default function LandingPage() {
           </div>
 
           <div className="lp-steps-grid">
-            {STEPS.map((step) => (
-              <div key={step.num} className="lp-step-card">
-                <div className="lp-step-num">{step.num}</div>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
+            {STEPS.map(({ num, icon: Icon, title, desc }) => (
+              <div key={num} className="lp-step-card">
+                <div className="lp-step-top">
+                  <span className="lp-step-icon">
+                    <Icon size={17} />
+                  </span>
+                  <span className="lp-step-num">{num}</span>
+                </div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
               </div>
             ))}
           </div>
@@ -334,6 +377,15 @@ export default function LandingPage() {
               <button
                 type="button"
                 role="tab"
+                aria-selected={previewTab === 'analytics'}
+                className={`lp-tab-btn ${previewTab === 'analytics' ? 'active' : ''}`}
+                onClick={() => setPreviewTab('analytics')}
+              >
+                Match &amp; Sector Charts
+              </button>
+              <button
+                type="button"
+                role="tab"
                 aria-selected={previewTab === 'emails'}
                 className={`lp-tab-btn ${previewTab === 'emails' ? 'active' : ''}`}
                 onClick={() => setPreviewTab('emails')}
@@ -362,11 +414,16 @@ export default function LandingPage() {
               <span>
                 {previewTab === 'matching'
                   ? 'Startup Connect · /matching'
-                  : previewTab === 'emails'
-                    ? 'Startup Connect · /emails'
-                    : 'Startup Connect · /tracker'}
+                  : previewTab === 'analytics'
+                    ? 'Startup Connect · /dashboard (Analytics)'
+                    : previewTab === 'emails'
+                      ? 'Startup Connect · /emails'
+                      : 'Startup Connect · /tracker'}
               </span>
-              <Link to={`/${previewTab}`} style={{ fontSize: '0.78rem', fontWeight: 600 }}>
+              <Link
+                to={previewTab === 'analytics' ? '/dashboard' : `/${previewTab}`}
+                style={{ fontSize: '0.78rem', fontWeight: 600 }}
+              >
                 Open live view →
               </Link>
             </div>
@@ -388,7 +445,7 @@ export default function LandingPage() {
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          marginBottom: '0.55rem',
+                          marginBottom: '0.65rem',
                           gap: '0.75rem',
                           flexWrap: 'wrap',
                         }}
@@ -396,13 +453,14 @@ export default function LandingPage() {
                         <div>
                           <strong>{startup.name}</strong>{' '}
                           <span className="badge badge-blue">{startup.industry}</span>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--ink-600)', marginTop: '0.15rem' }}>
+                            {startup.founderName} ({startup.founderRole})
+                          </div>
                         </div>
-                        <span className="score-pill score-high">
-                          {match.score} / 100 · {match.tier}
-                        </span>
-                      </div>
-                      <div className="progress-track" style={{ marginBottom: '0.65rem' }}>
-                        <div className="progress-fill" style={{ width: `${match.score}%` }} />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                          <span className="badge badge-green">{match.tier}</span>
+                          <ScoreRing score={match.score} size={46} />
+                        </div>
                       </div>
                       <div className="tag-list">
                         <span className="tag">Skills {match.breakdown.skills}/45</span>
@@ -413,6 +471,23 @@ export default function LandingPage() {
                       </div>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {previewTab === 'analytics' && (
+                <div className="grid-2" style={{ gap: '1.5rem' }}>
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: '0.92rem', marginBottom: '0.75rem' }}>
+                      Top 6 Match Scores (Sample Profile)
+                    </div>
+                    <TopMatchesBarChart rankedStartups={previewRankedAll} limit={6} />
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: '0.92rem', marginBottom: '0.75rem' }}>
+                      20 Startups Across 8 Sectors
+                    </div>
+                    <SectorDistributionChart startups={startups} />
+                  </div>
                 </div>
               )}
 
@@ -516,6 +591,7 @@ export default function LandingPage() {
             <h2
               style={{
                 margin: '0 0 0.85rem',
+                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
                 fontSize: 'clamp(1.55rem, 2.5vw, 2rem)',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.2,

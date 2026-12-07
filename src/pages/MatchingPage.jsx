@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Info, Mail, Sparkles, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
+import ScoreRing from '../components/ScoreRing.jsx';
 
 export default function MatchingPage() {
   const { rankedStartups, hasProfileContent, loadDemoProfile } = useApp();
@@ -72,17 +73,18 @@ export default function MatchingPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <ScoreRing score={match.score} size={50} />
                 <span
-                  className={`score-pill ${
+                  className={`badge ${
                     match.score >= 65
-                      ? 'score-high'
+                      ? 'badge-green'
                       : match.score >= 40
-                        ? 'score-mid'
-                        : 'score-low'
+                        ? 'badge-blue'
+                        : 'badge-slate'
                   }`}
                 >
-                  {match.score} / 100 · {match.tier}
+                  {match.tier}
                 </span>
                 <Link to={`/emails?startup=${startup.id}`} className="btn btn-primary btn-sm">
                   <Mail size={14} /> Draft Email

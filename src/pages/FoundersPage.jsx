@@ -3,6 +3,17 @@ import { Link } from 'react-router-dom';
 import { Bookmark, ExternalLink, Mail, Search, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 
+function getInitials(name = '') {
+  const parts = String(name)
+    .replace(/^Dr\.\s+/i, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return 'FC';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 export default function FoundersPage() {
   const { startups, savedFounders, toggleFounderSave } = useApp();
   const [search, setSearch] = useState('');
@@ -97,11 +108,16 @@ export default function FoundersPage() {
                     gap: '0.75rem',
                   }}
                 >
-                  <div>
-                    <h3 style={{ margin: 0, fontSize: '1.08rem' }}>{startup.founderName}</h3>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--blue-700)', fontWeight: 500 }}>
-                      {startup.founderRole} ·{' '}
-                      <Link to={`/startups/${startup.id}`}>{startup.name}</Link>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', minWidth: 0 }}>
+                    <span className="founder-avatar" aria-hidden="true">
+                      {getInitials(startup.founderName)}
+                    </span>
+                    <div>
+                      <h3 style={{ margin: 0, fontSize: '1.06rem' }}>{startup.founderName}</h3>
+                      <div style={{ fontSize: '0.84rem', color: 'var(--accent-700)', fontWeight: 500 }}>
+                        {startup.founderRole} ·{' '}
+                        <Link to={`/startups/${startup.id}`}>{startup.name}</Link>
+                      </div>
                     </div>
                   </div>
                   <span className="badge badge-slate">{startup.industry}</span>

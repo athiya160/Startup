@@ -35,6 +35,7 @@ export default function ProfilePage() {
   const [form, setForm] = useState(() => toFormState(profile));
   const [statusMsg, setStatusMsg] = useState(null);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
   const [extractedPreview, setExtractedPreview] = useState(null);
 
   useEffect(() => {
@@ -102,8 +103,7 @@ export default function ProfilePage() {
     });
   };
 
-  const handlePdfUpload = async (e) => {
-    const file = e.target.files?.[0];
+  const processPdfFile = async (file) => {
     if (!file) return;
     setPdfLoading(true);
     setStatusMsg(null);
@@ -147,8 +147,20 @@ export default function ProfilePage() {
       });
     } finally {
       setPdfLoading(false);
-      e.target.value = '';
     }
+  };
+
+  const handlePdfUpload = async (e) => {
+    const file = e.target.files?.[0];
+    await processPdfFile(file);
+    e.target.value = '';
+  };
+
+  const handleDrop = async (e) => {
+    e.preventDefault();
+    setDragActive(false);
+    const file = e.dataTransfer?.files?.[0];
+    await processPdfFile(file);
   };
 
   const handleLoadDemo = () => {
@@ -224,17 +236,6 @@ export default function ProfilePage() {
           </div>
 
           <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
-            <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
-              <Upload size={14} />
-              <span>{pdfLoading ? 'Extracting PDF...' : 'Upload PDF Resume'}</span>
-              <input
-                type="file"
-                accept="application/pdf,.pdf"
-                onChange={handlePdfUpload}
-                disabled={pdfLoading}
-                style={{ display: 'none' }}
-              />
-            </label>
             <button
               type="button"
               className="btn btn-navy btn-sm"
@@ -243,6 +244,37 @@ export default function ProfilePage() {
               <Wand2 size={14} /> Extract Details from CV Text
             </button>
           </div>
+        </div>
+
+        <div
+          className={`cv-dropzone ${dragActive ? 'drag-active' : ''}`}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragActive(true);
+          }}
+          onDragLeave={() => setDragActive(false)}
+          onDrop={handleDrop}
+        >
+          <div className="cv-dropzone-icon">
+            <Upload size={20} />
+          </div>
+          <div style={{ fontWeight: 600, fontSize: '0.94rem', color: 'var(--ink-900)' }}>
+            {pdfLoading ? 'Extracting PDF text locally...' : 'Drop your PDF resume here, or browse'}
+          </div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--ink-500)', margin: '0.2rem 0 0.75rem' }}>
+            Runs 100% in your browser via pdf.js · Zero server uploads
+          </div>
+          <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
+            <Upload size={14} />
+            <span>{pdfLoading ? 'Extracting PDF...' : 'Upload PDF Resume'}</span>
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={handlePdfUpload}
+              disabled={pdfLoading}
+              style={{ display: 'none' }}
+            />
+          </label>
         </div>
 
         <div className="form-field">

@@ -74,6 +74,29 @@ export default function OutreachTrackerPage() {
         </form>
       </div>
 
+      {/* Visual Pipeline Strip */}
+      <div className="pipeline-strip" aria-label="Outreach pipeline summary">
+        {OUTREACH_STATUSES.map((status) => {
+          const count = outreach.filter((r) => r.status === status).length;
+          const isActive = statusFilter === status;
+          return (
+            <button
+              key={status}
+              type="button"
+              className={`pipeline-pill ${isActive ? 'active' : ''}`}
+              onClick={() => setStatusFilter(isActive ? 'All' : status)}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem' }}>
+                <span className={`badge ${STATUS_BADGE[status] || 'badge-slate'}`}>{status}</span>
+              </div>
+              <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--ink-900)', marginTop: '0.45rem' }}>
+                {count}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Filters */}
       <div className="card" style={{ marginBottom: '1.25rem' }}>
         <div className="toolbar" style={{ marginBottom: 0 }}>

@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { OUTREACH_STATUSES } from '../utils/storage.js';
+import ScoreRing from '../components/ScoreRing.jsx';
+import { SectorDistributionChart, TopMatchesBarChart } from '../components/DashboardCharts.jsx';
 
 export default function DashboardPage() {
   const {
@@ -128,6 +130,51 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Animated Analytics Charts */}
+      <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
+        <section className="card">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: '0.85rem',
+            }}
+          >
+            <h3 className="card-title" style={{ margin: 0 }}>
+              Top Match Comparison
+            </h3>
+            <Link to="/matching" style={{ fontSize: '0.82rem', fontWeight: 500 }}>
+              Explore formula →
+            </Link>
+          </div>
+          <TopMatchesBarChart
+            rankedStartups={rankedStartups}
+            hasProfileContent={hasProfileContent}
+            limit={6}
+          />
+        </section>
+
+        <section className="card">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: '0.85rem',
+            }}
+          >
+            <h3 className="card-title" style={{ margin: 0 }}>
+              Database Sector Coverage ({startups.length})
+            </h3>
+            <Link to="/startups" style={{ fontSize: '0.82rem', fontWeight: 500 }}>
+              Filter startups →
+            </Link>
+          </div>
+          <SectorDistributionChart startups={startups} />
+        </section>
+      </div>
+
       {/* Main Content Grid */}
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
         <section className="card">
@@ -180,17 +227,7 @@ export default function DashboardPage() {
 
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
                   {hasProfileContent ? (
-                    <span
-                      className={`score-pill ${
-                        match.score >= 65
-                          ? 'score-high'
-                          : match.score >= 40
-                            ? 'score-mid'
-                            : 'score-low'
-                      }`}
-                    >
-                      {match.score}%
-                    </span>
+                    <ScoreRing score={match.score} size={46} />
                   ) : (
                     <Link to={`/startups/${startup.id}`} className="btn btn-secondary btn-sm">
                       Inspect
